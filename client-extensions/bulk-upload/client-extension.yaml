@@ -1,0 +1,12 @@
+assemble:
+    - from: dist
+      into: static
+bulk-upload:
+    name: Bulk Upload
+    type: customElement
+    htmlElementName: bulk-upload
+    urls:
+        - index.js
+    cssURLs:
+        - index.css
+    useStandardJSModules: true

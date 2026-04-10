@@ -1,0 +1,10 @@
+apply plugin: "com.liferay.node"
+
+node {
+	download = true
+	version = "20.11.1"
+}
+
+tasks.named("assembleClientExtension") {
+	dependsOn packageRunBuild
+}

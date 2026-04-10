@@ -1,0 +1,14 @@
+task buildReact(type: Exec) {
+	commandLine 'sh', '-c', 'npm install && npm run build'
+}
+
+tasks.named('assembleClientExtension') {
+	dependsOn buildReact
+}
+
+// Disable the automatic node tasks that are failing in this environment
+tasks.configureEach {
+    if (name == 'packageRunBuild' || name == 'npmInstall' || name == 'yarnInstall') {
+        enabled = false
+    }
+}
